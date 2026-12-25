@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kyiv Open City</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div id="district">Центральный район</div>
+      <div id="status">Нажмите WASD для движения</div>
+    </div>
+
+    <div id="prompt"></div>
+
+    <div id="dialog" hidden>
+      <strong id="dialog-name"></strong>
+      <p id="dialog-text"></p>
+      <button id="dialog-close">Закрыть</button>
+    </div>
+
+    <div id="help">
+      <b>Управление</b>
+      <span>WASD — ходить</span>
+      <span>Shift — бег</span>
+      <span>Мышь — смотреть</span>
+      <span>E — поговорить</span>
+      <span>Esc — курсор</span>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

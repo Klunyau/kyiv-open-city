@@ -1,0 +1,27 @@
+{
+  "name": "kyiv-open-city",
+  "version": "1.0.0",
+  "description": "",
+  "main": "game.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Klunyau/kyiv-open-city.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Klunyau/kyiv-open-city/issues"
+  },
+  "homepage": "https://github.com/Klunyau/kyiv-open-city#readme",
+  "dependencies": {
+    "three": "0.170.0",
+    "vite": "5.4.21"
+  }
+}
