@@ -13,6 +13,7 @@
       <div id="district">Хрещатик · Київ</div>
       <div id="status">WASD — ходить · E — действие</div>
       <div id="speedometer" hidden>0 км/ч</div>
+      <div id="damage-meter" hidden>Состояние авто <span id="damage-value">100%</span></div>
     </div>
 
     <div id="prompt"></div>
@@ -27,6 +28,7 @@
       <b>Управление</b>
       <span>WASD — движение / руль</span>
       <span>Shift — бег / ускорение</span>
+      <span>Пробел — ручной тормоз</span>
       <span>Мышь или свайп — обзор</span>
       <span>E — сесть в авто / выйти</span>
       <span>E — поговорить с людьми</span>
@@ -39,6 +41,8 @@
         <button type="button" data-key="KeyA" aria-label="Влево">◀</button>
         <button type="button" data-key="KeyS" aria-label="Вниз">▼</button>
         <button type="button" data-key="KeyD" aria-label="Вправо">▶</button>
+        <button type="button" data-key="ShiftLeft" aria-label="Ускорение">⚡</button>
+        <button type="button" data-key="Space" aria-label="Ручной тормоз">■</button>
       </div>
       <button id="interact-button" type="button" aria-label="Поговорить">E</button>
     </div>
