@@ -170,6 +170,47 @@ document.addEventListener("keydown", (event) => {
 });
 document.addEventListener("keyup", (event) => keys[event.code] = false);
 
+document.querySelectorAll("#mobile-controls [data-key]").forEach((button) => {
+  const code = button.dataset.key;
+  const press = (event) => {
+    event.preventEvent?.();
+    event.preventDefault();
+    keys[code] = true;
+  };
+  const release = (event) => {
+    event.preventDefault();
+    keys[code] = false;
+  };
+  button.addEventListener("pointerdown", press);
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("pointerleave", release);
+});
+
+document.querySelector("#interact-button").addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  tryInteract();
+});
+
+let touchLook = null;
+canvas.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  touchLook = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+canvas.addEventListener("touchmove", (event) => {
+  if (!touchLook || event.touches.length !== 1) return;
+  event.preventDefault();
+  const touch = event.touches[0];
+  yaw -= (touch.clientX - touchLook.x) * 0.006;
+  pitch -= (touch.clientY - touchLook.y) * 0.004;
+  pitch = THREE.MathUtils.clamp(pitch, -0.5, 0.65);
+  touchLook = { x: touch.clientX, y: touch.clientY };
+}, { passive: false });
+canvas.addEventListener("touchend", () => {
+  touchLook = null;
+}, { passive: true });
+
 const prompt = document.querySelector("#prompt");
 const dialog = document.querySelector("#dialog");
 const dialogName = document.querySelector("#dialog-name");

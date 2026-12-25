@@ -98,3 +98,47 @@ html, body {
   background: #2775d3;
   cursor: pointer;
 }
+
+#mobile-controls {
+  display: none;
+  position: fixed;
+  inset: auto 18px 18px;
+  z-index: 10;
+  align-items: end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+#move-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 52px);
+  gap: 6px;
+}
+
+#mobile-controls button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 14px;
+  color: #fff;
+  background: rgba(10, 18, 28, .72);
+  font-size: 20px;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+#move-pad [data-key="KeyW"] { grid-column: 2; grid-row: 1; }
+#move-pad [data-key="KeyA"] { grid-column: 1; grid-row: 2; }
+#move-pad [data-key="KeyS"] { grid-column: 2; grid-row: 2; }
+#move-pad [data-key="KeyD"] { grid-column: 3; grid-row: 2; }
+#interact-button { margin-bottom: 58px; }
+
+@media (hover: none), (pointer: coarse) {
+  #help { display: none; }
+  #mobile-controls { display: flex; }
+  #hud { top: 10px; left: 10px; }
+  #dialog { bottom: 140px; }
+}
